@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для тебя 💖</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+  }
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 320px;
+  }
+  h1 {
+    color: #e75480;
+  }
+  button {
+    border: none;
+    border-radius: 30px;
+    padding: 12px 24px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  #yes {
+    background: #ff5fa2;
+    color: white;
+  }
+  #no {
+    background: #ddd;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1 id="text">Будешь моей валентинкой? 💘</h1>
+  <button id="yes">Да 💖</button>
+  <button id="no">Нет 🙈</button>
+</div>
+
+<script>
+const phrases = [
+  "Подумай ещё раз 🥺",
+  "А если это судьба? 💫",
+  "Я буду очень стараться 💕",
+  "Ты уверена? 😳",
+  "Моё сердце уже выбрало тебя 💖",
+  "Ну пожалуйста… 💘"
+];
+
+let i = 0;
+const text = document.getElementById("text");
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+
+no.onclick = () => {
+  text.innerText = phrases[i % phrases.length];
+  i++;
+  yes.style.fontSize = (16 + i * 6) + "px";
+};
+
+yes.onclick = () => {
+  text.innerText = "Урааа 💕 Я самый счастливый человек! 💖";
+  no.style.display = "none";
+  yes.innerText = "💘";
+};
+</script>
+
+</body>
+</html>
